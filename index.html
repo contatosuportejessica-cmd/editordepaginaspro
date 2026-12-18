@@ -348,6 +348,127 @@ input,select,textarea{min-height:42px}
   .ed-head .acts{width:100%}
   .ed-head .acts .btn{flex:1;justify-content:center}
 }
+
+/* ---------- Layout lateral, respiro e Perfil ---------- */
+.wrap{max-width:1300px;margin:0 auto;padding:0}
+.app-layout{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100dvh}
+.sidebar{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:20px;
+  padding:24px 18px 20px;border-right:1px solid var(--line);
+  background:rgba(20,10,38,.94);z-index:20;overflow-y:auto}
+.sidebar .brand h1{font-size:19px;line-height:1.2}
+.sidebar .brand p{font-size:12.5px;line-height:1.45}
+.side-nav{display:flex;flex-direction:column;gap:6px}
+.side-nav button{display:flex;align-items:center;gap:10px;width:100%;border:1px solid transparent;
+  background:transparent;color:var(--mut);font-weight:800;padding:11px 14px;border-radius:12px;
+  font-size:14.5px;text-align:left}
+.side-nav button:hover{border-color:var(--line);color:var(--txt)}
+.side-nav button.on{background:linear-gradient(135deg,var(--vio),#7c3aed);color:#fff;
+  box-shadow:0 4px 16px rgba(139,92,246,.45)}
+.side-nav .count{background:rgba(227,192,120,.22);color:var(--gold);border-radius:999px;
+  padding:1px 8px;font-size:12px;margin-left:auto}
+.side-nav button.on .count{background:rgba(255,255,255,.25);color:#fff}
+.side-nav button:disabled{opacity:.45;cursor:default}
+.side-profile{margin-top:auto;border:1px solid var(--line);background:var(--panel);
+  border-radius:16px;padding:14px}
+.side-profile .sp-top{display:flex;align-items:center;gap:11px;margin-bottom:12px;min-width:0}
+.sp-avatar{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-family:'Sora',sans-serif;font-weight:800;font-size:19px;color:#2a1a05;
+  background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.sp-name{font-weight:800;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-email{color:var(--mut);font-size:12px;font-weight:700;line-height:1.35;word-break:break-all}
+.side-profile .btn{width:100%;justify-content:center;margin-top:8px}
+.main-col{min-width:0;padding:26px 30px 70px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(242px,1fr));gap:14px}
+.urg-pop{left:706px}
+.float-prev{left:calc(706px + (100vw - 706px)/2)}
+.prof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.prof-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.prof-card h3{font-size:16px;margin-bottom:6px}
+.prof-card .hint{color:var(--mut);font-size:12.5px;font-weight:600;line-height:1.5;margin:0 0 14px}
+.prof-card .field input,.prof-card .field select{width:100%;background:#120826;border:1px solid var(--line);
+  border-radius:11px;color:var(--txt);padding:10px 13px;font-weight:600;outline:none}
+.prof-card .field input:focus,.prof-card .field select:focus{border-color:var(--vio);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+@media(max-width:1180px){
+  .editor{grid-template-columns:340px minmax(0,1fr)}
+  .urg-pop{left:662px}
+  .float-prev{left:calc(662px + (100vw - 662px)/2)}
+}
+@media(max-width:1020px){
+  .urg-pop{left:14px}
+  .float-prev{left:50%}
+}
+@media(max-width:900px){
+  .app-layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:16px 14px 14px;border-right:0;
+    border-bottom:1px solid var(--line);gap:14px;overflow:visible}
+  .side-nav{flex-direction:row;flex-wrap:wrap}
+  .side-nav button{width:auto;flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:13.5px}
+  .side-nav .count{margin-left:4px}
+  .side-profile{margin-top:0}
+  .main-col{padding:18px 14px 70px}
+  .prof-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+
+/* ---------- Menu lateral menor e encostado, recolhível, prévia maior e celular real ---------- */
+.wrap{max-width:none;margin:0;padding:0}
+.app-layout{grid-template-columns:216px minmax(0,1fr)}
+.sidebar{padding:22px 14px 18px;gap:16px}
+.sidebar .brand h1{font-size:17px}
+#view-lib,#view-mine,#view-profile{max-width:1280px}
+.editor{grid-template-columns:320px minmax(0,1fr)}
+.side-toggle{align-self:flex-start;border:1px solid var(--line);background:var(--panel2);color:var(--mut);
+  font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 14px;min-height:36px}
+.side-toggle:hover{color:var(--gold);border-color:var(--vio)}
+.app-layout.nav-hidden{grid-template-columns:0 minmax(0,1fr)}
+.app-layout.nav-hidden .sidebar{display:none}
+.show-nav{position:fixed;top:14px;left:14px;z-index:55;border:1px solid var(--gold);
+  background:rgba(26,15,48,.95);color:var(--gold);font-weight:800;font-size:13.5px;border-radius:999px;
+  padding:9px 18px;min-height:40px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.editor.panel-min{grid-template-columns:minmax(0,1fr)}
+.editor.panel-min .panel{display:none}
+#btnPanelToggle{margin-left:auto}
+/* celular de verdade: carcaça, ilha da câmera, botões laterais e barrinha inferior */
+.stage{position:relative}
+.stage.phone-on{max-width:404px;margin:0 auto;padding:13px;border-radius:56px;
+  background:linear-gradient(150deg,#34343c,#0a0a0e 34%,#17171d);
+  box-shadow:0 0 0 2px #5a5a64,0 34px 64px rgba(0,0,0,.6),inset 0 0 0 2px rgba(0,0,0,.85)}
+.stage.phone-on .page.phone{max-width:none;border:0;border-radius:43px}
+.stage.phone-on .frame-wrap.phone{max-width:none}
+.stage.phone-on .frame-wrap.phone .beauty-frame{border:0;border-radius:43px}
+.ph-island,.ph-vol,.ph-pow,.ph-home{display:none;position:absolute;z-index:30;pointer-events:none}
+.stage.phone-on .ph-island{display:block;top:25px;left:50%;transform:translateX(-50%);width:102px;height:27px;
+  background:#000;border-radius:999px;box-shadow:inset -16px 0 14px -10px rgba(96,120,180,.65),inset 0 0 0 1px rgba(255,255,255,.05)}
+.stage.phone-on .ph-home{display:block;bottom:21px;left:50%;transform:translateX(-50%);width:112px;height:5px;
+  background:rgba(110,110,120,.55);border-radius:99px}
+.stage.phone-on .ph-pow{display:block;right:-4.5px;top:196px;width:3.5px;height:88px;background:#45454e;border-radius:3px;z-index:1}
+.stage.phone-on .ph-vol{display:block;left:-4.5px;top:158px;width:3.5px;height:52px;background:#45454e;border-radius:3px;z-index:1;box-shadow:0 64px 0 #45454e}
+/* pop-up e botão flutuante acompanham as novas larguras */
+.urg-pop{left:586px}
+.float-prev{left:calc(586px + (100vw - 586px)/2)}
+.app-layout.nav-hidden .urg-pop{left:370px}
+.app-layout.nav-hidden .float-prev{left:calc(370px + (100vw - 370px)/2)}
+.editor.panel-min .urg-pop{left:252px}
+.editor.panel-min .float-prev{left:calc(252px + (100vw - 252px)/2)}
+.app-layout.nav-hidden .editor.panel-min .urg-pop{left:36px}
+.app-layout.nav-hidden .editor.panel-min .float-prev{left:calc(36px + (100vw - 36px)/2)}
+@media(max-width:1180px){
+  .editor{grid-template-columns:300px minmax(0,1fr)}
+  .urg-pop{left:566px}
+  .float-prev{left:calc(566px + (100vw - 566px)/2)}
+  .app-layout.nav-hidden .urg-pop{left:350px}
+  .app-layout.nav-hidden .float-prev{left:calc(350px + (100vw - 350px)/2)}
+}
+@media(max-width:1020px){
+  .urg-pop,.app-layout.nav-hidden .urg-pop,.editor.panel-min .urg-pop,.app-layout.nav-hidden .editor.panel-min .urg-pop{left:14px}
+  .float-prev,.app-layout.nav-hidden .float-prev,.editor.panel-min .float-prev,.app-layout.nav-hidden .editor.panel-min .float-prev{left:50%}
+  #btnPanelToggle{display:none}
+}
+@media(max-width:900px){
+  .side-toggle,.show-nav{display:none!important}
+  .app-layout.nav-hidden{grid-template-columns:1fr}
+  .app-layout.nav-hidden .sidebar{display:flex}
+}
 </style>
 </head>
 <body>
@@ -430,8 +551,8 @@ input,select,textarea{min-height:42px}
 </section>
 
 <div class="wrap hidden" id="appWrap">
-
-  <header class="top">
+ <div class="app-layout" id="appLayout">
+  <aside class="sidebar">
     <div class="brand">
       <div class="logo">✦</div>
       <div>
@@ -439,13 +560,28 @@ input,select,textarea{min-height:42px}
         <p>Edite clicando, <b>sem IA e sem código</b> — exporte e suba na Vercel</p>
       </div>
     </div>
-    <nav class="tabs" id="tabs">
-      <button data-tab="lib" class="on">Biblioteca</button>
-      <button data-tab="mine">Minhas páginas<span class="count" id="mineCount">0</span></button>
-      <button data-tab="editor" id="tabEditor" disabled style="opacity:.45">Editor</button>
+    <button type="button" class="side-toggle" id="btnHideNav" title="Esconder o menu lateral para a prévia ficar maior">◀ Recolher menu</button>
+    <nav class="side-nav" id="tabs" aria-label="Menu principal">
+      <button data-tab="lib" class="on">📚 Biblioteca</button>
+      <button data-tab="mine">🗂️ Minhas páginas<span class="count" id="mineCount">0</span></button>
+      <button data-tab="editor" id="tabEditor" disabled>✏️ Editor</button>
+      <button data-tab="profile">👤 Meu perfil</button>
     </nav>
-    <div class="user-chip hidden" id="userChip"><span id="userName"></span><button type="button" id="btnLogout">Sair</button></div>
-  </header>
+    <div class="side-profile hidden" id="userChip">
+      <div class="sp-top">
+        <div class="sp-avatar" id="sideAvatar">J</div>
+        <div style="min-width:0">
+          <div class="sp-name" id="sideUserName">Jéssica</div>
+          <div class="sp-email" id="sideUserEmail"></div>
+        </div>
+      </div>
+      <span id="userName" class="hidden"></span>
+      <button type="button" class="btn small" id="btnGoProfile">👤 Meu perfil</button>
+      <button type="button" class="btn small" id="btnLogout">Sair da conta</button>
+    </div>
+  </aside>
+  <div class="main-col">
+  <button type="button" id="btnShowNav" class="show-nav hidden" title="Mostrar o menu lateral">☰ Menu</button>
 
   <!-- ============ BIBLIOTECA ============ -->
   <section id="view-lib">
@@ -460,7 +596,7 @@ input,select,textarea{min-height:42px}
       </div>
     </div>
     <div class="toolbar">
-      <div class="search"><span>🔍</span><input id="libSearch" type="search" placeholder="Buscar página… ex.: salão, biolink, aplicativos"></div>
+      <div class="search"><span>🔍</span><input id="libSearch" type="search" placeholder="Buscar página… ex.: salão, agenda, unhas"></div>
       <button class="btn" id="btnImport">⬆ Importar HTML</button>
       <input type="file" id="fileImport" accept=".html,.htm,text/html" class="hidden">
       <button class="btn gold" id="btnBlank">＋ Página em branco</button>
@@ -646,18 +782,93 @@ input,select,textarea{min-height:42px}
       <div class="preview-col">
         <div class="prev-bar">
           <div class="lbl"><i></i> Prévia ao vivo — muda enquanto você digita</div>
+          <button class="btn small" id="btnPanelToggle" type="button" title="Esconder o painel de edição para a prévia ocupar a tela inteira">⇤ Ocultar painel</button>
           <div class="device" id="deviceSwitch">
             <button data-d="phone" class="on">📱 Celular</button>
             <button data-d="desk">💻 Computador</button>
           </div>
         </div>
-        <div class="stage"><div class="page phone" id="pagePreview"></div></div>
+        <div class="stage phone-on" id="stageEl"><i class="ph-island"></i><i class="ph-vol"></i><i class="ph-pow"></i><i class="ph-home"></i><div class="page phone" id="pagePreview"></div></div>
         <div class="float-prev hidden" id="floatPreview"></div>
         <div class="urg-pop" id="urgPreview" title="Clique para editar os nomes do pop-up"></div>
         <p class="click-hint">👆 Toque em qualquer texto, botão ou mockup da prévia — ele abre aqui do lado, no topo do painel. Nos botões de compra, a <b>escrita</b> e o <b>link</b> abrem em caixinhas separadas e explicadas</p>
       </div>
     </div>
   </section>
+
+  <!-- ============ MEU PERFIL ============ -->
+  <section id="view-profile" class="hidden">
+    <div class="ed-head">
+      <div class="left"><div>
+        <h2>Meu perfil</h2>
+        <div class="sub">Seus dados de acesso, no mesmo padrão dos seus outros aplicativos: e-mail, senha e pergunta secreta.</div>
+      </div></div>
+    </div>
+    <div class="prof-grid">
+      <div class="prof-card">
+        <h3>👤 Dados da conta</h3>
+        <p class="hint">Nome, e-mail e pergunta secreta ficam salvos nesta conta, neste navegador e aparelho.</p>
+        <div class="auth-err" id="profMsg" role="alert"></div>
+        <form id="formProfile" autocomplete="on">
+          <div class="field"><label for="profName">Seu nome</label>
+            <input id="profName" type="text" autocomplete="name" placeholder="Como posso te chamar?"></div>
+          <div class="field"><label for="profEmail">Seu e-mail</label>
+            <input id="profEmail" type="email" autocomplete="email" placeholder="voce@seuemail.com">
+            <div class="note">Para trocar o e-mail, confirme sua senha atual e digite de novo a resposta secreta — é assim que sua conta continua abrindo com o e-mail novo.</div></div>
+          <div class="field"><label for="profQuestion">Pergunta secreta (para recuperar a senha)</label>
+            <select id="profQuestion">
+              <option value="">Escolha uma pergunta…</option>
+              <option>Qual o nome do seu primeiro animal de estimação?</option>
+              <option>Em que cidade você nasceu?</option>
+              <option>Qual o nome da sua mãe?</option>
+              <option>Qual era o nome da sua primeira escola?</option>
+              <option>Qual a sua comida favorita?</option>
+              <option>Qual o nome do seu melhor amigo de infância?</option>
+              <option>Em que cidade você mora hoje?</option>
+              <option>Qual a cor do seu primeiro carro?</option>
+              <option>Qual o nome da sua avó materna?</option>
+              <option>Qual o seu filme favorito?</option>
+            </select></div>
+          <div class="field"><label for="profAnswer">Sua resposta secreta</label>
+            <input id="profAnswer" type="text" autocomplete="off" placeholder="Deixe em branco para manter a resposta atual">
+            <div class="note">Preencha só se quiser trocar a resposta. Guardamos só uma impressão digital dela, nunca a resposta escrita.</div></div>
+          <div class="field"><label for="profPassCur">Senha atual (só para trocar o e-mail)</label>
+            <div class="pw-wrap"><input id="profPassCur" type="password" autocomplete="current-password" placeholder="Necessária apenas se trocar o e-mail">
+            <button type="button" class="pw-eye" data-eye="profPassCur" aria-label="Mostrar ou ocultar a senha">👁️</button></div></div>
+          <button class="btn primary auth-submit" type="submit">Salvar dados do perfil</button>
+        </form>
+      </div>
+      <div>
+        <div class="prof-card" style="margin-bottom:16px">
+          <h3>🔑 Trocar a senha</h3>
+          <p class="hint">A senha nova precisa ter 8 letras ou mais. Esqueceu a atual? Saia da conta e use “Esqueci minha senha” na tela de entrada, respondendo à pergunta secreta.</p>
+          <div class="auth-err" id="profPassMsg" role="alert"></div>
+          <form id="formPassword" autocomplete="off">
+            <div class="field"><label for="profPassOld">Senha atual</label>
+              <div class="pw-wrap"><input id="profPassOld" type="password" autocomplete="current-password" placeholder="Digite sua senha atual">
+              <button type="button" class="pw-eye" data-eye="profPassOld" aria-label="Mostrar ou ocultar a senha">👁️</button></div></div>
+            <div class="field"><label for="profPassNew">Senha nova (8 letras ou mais)</label>
+              <div class="pw-wrap"><input id="profPassNew" type="password" autocomplete="new-password" placeholder="Crie a senha nova">
+              <button type="button" class="pw-eye" data-eye="profPassNew" aria-label="Mostrar ou ocultar a senha">👁️</button></div></div>
+            <div class="field"><label for="profPassNew2">Repita a senha nova</label>
+              <div class="pw-wrap"><input id="profPassNew2" type="password" autocomplete="new-password" placeholder="Repita a senha nova">
+              <button type="button" class="pw-eye" data-eye="profPassNew2" aria-label="Mostrar ou ocultar a senha">👁️</button></div></div>
+            <button class="btn gold auth-submit" type="submit">Trocar minha senha</button>
+          </form>
+        </div>
+        <div class="prof-card">
+          <h3>💾 Backup da conta e das páginas</h3>
+          <p class="hint">Baixe um arquivo com sua conta e suas páginas e guarde com você. Se trocar de aparelho ou de navegador, crie a conta de novo e importe o backup aqui para trazer suas páginas de volta.</p>
+          <button class="btn" type="button" id="btnBackupExport" style="width:100%;justify-content:center">⬇ Baixar backup</button>
+          <button class="btn" type="button" id="btnBackupImport" style="width:100%;justify-content:center;margin-top:8px">⬆ Importar backup</button>
+          <input type="file" id="fileBackupImport" accept=".json,application/json" class="hidden">
+          <button class="btn danger" type="button" id="btnLogout2" style="width:100%;justify-content:center;margin-top:14px">Sair da conta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+ </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -21548,50 +21759,27 @@ var LIBRARY = [
              'Estoque com alerta de reposição',
              'Criador de cardápio em PDF com 3 temas',
              'Backup e restauração dos seus dados']}),
-  base({id:'biolink', name:'BioLink Premiere PRO', cat:'Mini sites para Instagram', theme:'bege',
-    desc:'Mais de 70 modelos de biolink editáveis no Canva, com bônus e aulas.',
-    headline:'Seu link da bio virando um *mini site profissional*',
-    sub:'Mais de 70 modelos prontos e editáveis no Canva para vender mais pelo Instagram — sem programar nada.',
-    price:'27,90', oldPrice:'97,00',
-    feats:[['🎨','+70 modelos','Para todos os nichos, prontos para editar'],
-           ['✏️','Edite no Canva','Troque foto, cores e botões em minutos'],
-           ['📱','Feito para o celular','Abre rápido e bonito em qualquer aparelho'],
-           ['♾️','Acesso vitalício','Pagou uma vez, é seu para sempre']],
-    mockRows:[['Botão · WhatsApp','Toque para falar',''],['Botão · Catálogo','Ver produtos',''],['Botão · Agendar','Marcar horário','']],
-    bonuses:['CRM Kanban do Empreendedor','Pack de artes para stories','Aulas de edição passo a passo']}),
-  base({id:'turbo', name:'Turbo Apps — 27 Aplicativos', cat:'Pack de aplicativos', theme:'verde',
-    desc:'27 aplicativos prontos com código-fonte incluso, para usar e revender.',
-    headline:'27 aplicativos prontos, com *código-fonte incluso*',
-    sub:'Gestão, vendas, agenda, financeiro e muito mais. Use no seu negócio ou revenda para suas clientes.',
-    price:'29,90', oldPrice:'147,00',
-    feats:[['📦','27 aplicativos','Um pack completo para vários nichos'],
-           ['🧾','Código-fonte incluso','Personalize e publique do seu jeito'],
-           ['💸','Revenda liberada','Venda e fique com 100% do valor'],
-           ['♾️','Pagamento único','Sem mensalidade, sem renovação']],
-    mockRows:[['CRM Kanban','Clientes e vendas',''],['Gestão Financeira','Contas e relatórios',''],['Agenda Inteligente','Horários online','']],
-    bonuses:['Atualizações futuras do pack','Guia de publicação passo a passo']}),
-  base({id:'agenda', name:'Agenda Inteligente Premium', cat:'Agendamento online', theme:'roxo',
-    desc:'Vitrine de agendamento para a cliente escolher serviço, dia e horário pelo WhatsApp.',
+  base({id:'agenda', name:'Agenda Inteligente Premium', cat:'Página pronta · agendamento online', theme:'roxo',
+    desc:'Página completa e melhorada: cadastro da profissional, serviços com valor e duração, disponibilidade por dia, vitrine para a cliente escolher serviço, dia e horário e solicitação organizada com emojis direto no WhatsApp para confirmar — o complemento perfeito para colocar no biolink.',
+    badge:'Agendamento online · Pagamento único · Sem mensalidade',
     headline:'Sua cliente agenda sozinha, *direto no seu WhatsApp*',
-    sub:'Ela escolhe o serviço, o dia e o horário na sua vitrine — e o pedido chega organizado para você confirmar.',
-    price:'37,90', oldPrice:'97,00',
-    feats:[['🗓️','Vitrine de horários','Serviços, valores e durações do seu jeito'],
-           ['💬','Pedido no WhatsApp','Mensagem organizada, pronta para confirmar'],
-           ['⏰','Sem horário duplicado','Você controla sua disponibilidade'],
-           ['🔗','Link no biolink','Coloque o botão e comece a receber pedidos']],
+    sub:'Você cadastra seus serviços com valor e duração e marca seus dias e horários disponíveis. A cliente entra na sua vitrine, escolhe o serviço, o dia e o horário — e a solicitação chega organizada, com emojis, no seu WhatsApp, pronta para você confirmar.',
+    topbar:'🗓️ Vitrine de agendamento — sua cliente escolhe e você só confirma', showTopbar:true,
+    price:'37,90', oldPrice:'97,00', installments:'pagamento único · acesso vitalício · sem mensalidade',
+    cta:'Quero minha Agenda Inteligente', guaranteeDays:7,
+    feats:[['👩‍💼','Cadastro da profissional','Seu nome, foto e apresentação na vitrine'],
+           ['💅','Serviços completos','Cada serviço com valor e duração'],
+           ['🗓️','Sua disponibilidade','Dias e horários que você realmente atende'],
+           ['💬','Pedido organizado no WhatsApp','Serviço, dia e horário com emojis, pronto para confirmar']],
     mockRows:[['Corte feminino','45 min','R$ 80'],['Escova','40 min','R$ 60'],['Hidratação','30 min','R$ 70']],
-    bonuses:['Modelos de mensagem de confirmação','Arte pronta para divulgar nos stories']}),
-  base({id:'posts', name:'Criador de Posts', cat:'Instagram', theme:'roxo',
-    desc:'Stories, feed e carrosséis prontos para editar e baixar em PNG.',
-    headline:'Posts profissionais *em minutos*, sem ser designer',
-    sub:'Modelos prontos por profissão, textos editáveis e download em alta qualidade para o seu Instagram.',
-    price:'27,90', oldPrice:'87,00',
-    feats:[['📱','Stories e feed','Formatos certos para cada lugar do Instagram'],
-           ['🎠','Carrosséis prontos','Conteúdo que prende e faz salvar'],
-           ['🎨','Estilos variados','Do elegante ao neon, combina com sua marca'],
-           ['⬇️','Baixe em PNG','Qualidade alta, pronto para postar']],
-    mockRows:[['Story 9:16','Modelo elegante',''],['Feed 4:5','Modelo premium',''],['Carrossel','6 páginas','']],
-    bonuses:['Legendas prontas com hashtags','Calendário de ideias de conteúdo']})
+    bonuses:['Cadastro completo da profissional — nome, foto e apresentação',
+             'Serviços com valor e duração — do seu jeito',
+             'Disponibilidade por dia — você controla dias e horários',
+             'Vitrine da cliente — ela escolhe serviço, dia e horário sozinha',
+             'Solicitação organizada com emojis — direto no seu WhatsApp para confirmar',
+             'Link curto para colocar no biolink — e começar a receber pedidos',
+             'Funciona no celular e no computador — sem instalar nada',
+             'Conta com senha e pergunta secreta — no seu padrão de sempre']}),
 ];
 
 /* ================= Estado ================= */
@@ -21615,12 +21803,13 @@ function fmtDate(ts){ if(!ts) return 'Nunca exportada';
 
 /* ================= Abas ================= */
 function showTab(tab){
-  ['lib','mine','editor'].forEach(function(t){
+  ['lib','mine','editor','profile'].forEach(function(t){
     $('view-'+t).classList.toggle('hidden', t!==tab);
   });
   var btns=document.querySelectorAll('#tabs button');
   btns.forEach(function(b){ b.classList.toggle('on', b.dataset.tab===tab); });
   if(tab==='mine') renderMine();
+  if(tab==='profile' && typeof fillProfile==='function') fillProfile();
   window.scrollTo({top:0});
   if(tab==='editor'){
     requestAnimationFrame(fitEditorHeight);
@@ -21965,6 +22154,21 @@ document.querySelectorAll('#mobileSwitch button').forEach(function(b){
   });
 });
 
+/* recolher/mostrar o menu lateral e o painel de edição */
+$('btnHideNav').addEventListener('click', function(){
+  $('appLayout').classList.add('nav-hidden');
+  $('btnShowNav').classList.remove('hidden');
+});
+$('btnShowNav').addEventListener('click', function(){
+  $('appLayout').classList.remove('nav-hidden');
+  $('btnShowNav').classList.add('hidden');
+});
+$('btnPanelToggle').addEventListener('click', function(){
+  var min = $('editorGrid').classList.toggle('panel-min');
+  this.textContent = min ? '⇥ Mostrar painel' : '⇤ Ocultar painel';
+  this.title = min ? 'Mostrar o painel de edição' : 'Esconder o painel de edição para a prévia ocupar a tela inteira';
+});
+
 /* ================= Prévia da página de vendas ================= */
 function headlineHtml(s){
   return esc(s).replace(/\*([^*]+)\*/g,'<em>$1</em>');
@@ -22039,6 +22243,7 @@ function renderPreview(){
   beautyFrame=null;
   var floatOn = p.showFloating!==false && deviceMode==='phone';
   $('pagePreview').className='page'+(deviceMode==='phone'?' phone':'')+(floatOn?' float-on':'');
+  $('stageEl').className='stage'+(deviceMode==='phone'?' phone-on':'');
   var fp=$('floatPreview');
   if(floatOn){
     var ft=THEMES[p.theme]||THEMES.roxo;
@@ -22099,7 +22304,7 @@ document.querySelectorAll('#panel .sec-head').forEach(function(head){
 var panelNaturalTop = null;
 function fitEditorHeight(){
   var panel = $('panel');
-  if(!panel || window.innerWidth<=1020) return;
+  if(!panel || window.innerWidth<=1020 || panel.clientHeight===0) return;
   if(window.scrollY===0) panelNaturalTop = panel.getBoundingClientRect().top;
   var top = panelNaturalTop==null
     ? panel.getBoundingClientRect().top
@@ -23059,6 +23264,7 @@ function buildFullHtml(p, forPreview){
 function renderFullPreview(p){
   var wrap = $('pagePreview');
   wrap.className = 'frame-wrap' + (deviceMode==='phone' ? ' phone' : '');
+  $('stageEl').className = 'stage' + (deviceMode==='phone' ? ' phone-on' : '');
   if(!beautyFrame || beautyFrame.parentNode !== wrap){
     wrap.innerHTML = '';
     beautyFrame = document.createElement('iframe');
@@ -23402,10 +23608,21 @@ $('formRecover').addEventListener('submit', function(ev){
   });
 });
 
+var REMOVED_PAGE_IDS={biolink:1,turbo:1,posts:1};
+var REMOVED_PAGE_NAMES={'BioLink Premiere PRO':1,'Turbo Apps — 27 Aplicativos':1,'Criador de Posts':1};
+function isRemovedPage(p){ return !!p && (!!REMOVED_PAGE_IDS[p.id] || !!REMOVED_PAGE_NAMES[p.name]); }
+function syncSidebarProfile(){
+  if(!currentUser) return;
+  var first=(currentUser.name||'J').trim().charAt(0).toUpperCase()||'J';
+  if($('sideAvatar')) $('sideAvatar').textContent=first;
+  if($('sideUserName')) $('sideUserName').textContent=currentUser.name||'';
+  if($('sideUserEmail')) $('sideUserEmail').textContent=currentUser.email||'';
+  if($('userName')) $('userName').textContent='👋 '+(currentUser.name||'').split(' ')[0];
+}
 function enterApp(user, isNew){
   currentUser=user;
   store.session=user.email;
-  mine=Array.isArray(user.pages)?user.pages:[];
+  mine=(Array.isArray(user.pages)?user.pages:[]).filter(function(p){ return !isRemovedPage(p); });
   uid=user.uid||1;
   mine.forEach(function(pg){
     var n=parseInt(String(pg.id||'').replace(/\D/g,''),10);
@@ -23414,7 +23631,7 @@ function enterApp(user, isNew){
   });
   $('authView').classList.add('hidden');
   $('appWrap').classList.remove('hidden');
-  $('userName').textContent='👋 '+user.name.split(' ')[0];
+  syncSidebarProfile();
   $('userChip').classList.remove('hidden');
   renderLib();
   var seeded=false;
@@ -23429,6 +23646,7 @@ function enterApp(user, isNew){
   if(last) openEditor(last); else showTab('lib');
   persistNow();
 }
+$('btnGoProfile').addEventListener('click', function(){ showTab('profile'); });
 $('btnLogout').addEventListener('click', function(){
   persistNow();
   store.session=''; saveStore();
@@ -23442,6 +23660,127 @@ $('btnLogout').addEventListener('click', function(){
   toast('Você saiu 👋 Suas páginas ficaram salvas na sua conta, neste aparelho.');
 });
 window.addEventListener('beforeunload', persistNow);
+
+
+/* ================= Meu perfil: dados, senha, pergunta secreta e backup ================= */
+function profMsg(id, msg, ok){
+  var el=$(id); if(!el) return;
+  el.textContent=msg||'';
+  el.classList.toggle('show', !!msg);
+  el.classList.toggle('auth-ok', !!ok);
+}
+function fillProfile(){
+  if(!currentUser) return;
+  syncSidebarProfile();
+  $('profName').value=currentUser.name||'';
+  $('profEmail').value=currentUser.email||'';
+  $('profQuestion').value=currentUser.question||'';
+  $('profAnswer').value='';
+  $('profPassCur').value='';
+  profMsg('profMsg',''); profMsg('profPassMsg','');
+}
+$('formProfile').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  if(!currentUser) return;
+  var name=$('profName').value.trim();
+  var email=normEmail($('profEmail').value);
+  var question=$('profQuestion').value;
+  var answer=$('profAnswer').value;
+  var passCur=$('profPassCur').value;
+  if(name.length<2) return profMsg('profMsg','Escreva seu nome para salvar o perfil. 🙂');
+  if(!validEmail(email)) return profMsg('profMsg','Confira o e-mail: ele precisa ser um endereço válido, tipo voce@seuemail.com.');
+  if(!question) return profMsg('profMsg','Escolha uma pergunta secreta — é ela que ajuda você a recuperar a senha depois.');
+  var other=findUser(email);
+  if(other && other!==currentUser) return profMsg('profMsg','Já existe outra conta com esse e-mail neste aparelho. Use um e-mail diferente ou entre naquela conta.');
+  var emailChanged = email!==currentUser.email;
+  var answerChanged = normAnswer(answer).length>0;
+  if(emailChanged && !passCur) return profMsg('profMsg','Para trocar o e-mail, digite sua senha atual no campo indicado — é ela que confirma que a conta é sua.');
+  if(emailChanged && !answerChanged) return profMsg('profMsg','Para trocar o e-mail, digite de novo sua resposta secreta — assim a recuperação de senha continua funcionando com o e-mail novo.');
+  if(answerChanged && normAnswer(answer).length<2) return profMsg('profMsg','A resposta secreta precisa ter pelo menos 2 letras.');
+  function apply(passHash, answerHash){
+    if(emailChanged){
+      currentUser.email=email; currentUser.pass=passHash;
+      if(answerHash) currentUser.answer=answerHash;
+      store.session=email;
+    } else if(answerHash){
+      currentUser.answer=answerHash;
+    }
+    currentUser.name=name; currentUser.question=question;
+    $('profAnswer').value=''; $('profPassCur').value='';
+    syncSidebarProfile(); persistNow();
+    profMsg('profMsg','Perfil salvo ✅ Nome, e-mail e pergunta secreta atualizados nesta conta.', true);
+    toast('Perfil salvo ✅');
+  }
+  if(emailChanged){
+    hashText(currentUser.email+'|'+passCur).then(function(h){
+      if(h!==currentUser.pass) return profMsg('profMsg','A senha atual não confere. Toque no olhinho 👁️ para ver o que digitou.');
+      Promise.all([hashText(email+'|'+passCur), hashText(email+'|resp|'+normAnswer(answer))])
+      .then(function(nh){ apply(nh[0], nh[1]); });
+    });
+  } else if(answerChanged){
+    hashText(email+'|resp|'+normAnswer(answer)).then(function(ah){ apply(null, ah); });
+  } else {
+    apply(null, null);
+  }
+});
+$('formPassword').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  if(!currentUser) return;
+  var oldP=$('profPassOld').value, newP=$('profPassNew').value, newP2=$('profPassNew2').value;
+  if(newP.length<8) return profMsg('profPassMsg','A senha nova precisa ter 8 letras ou mais. Toque no olhinho 👁️ para conferir.');
+  if(newP!==newP2) return profMsg('profPassMsg','As duas senhas novas não estão iguais. Toque no olhinho 👁️ nos dois campos e confira.');
+  hashText(currentUser.email+'|'+oldP).then(function(h){
+    if(h!==currentUser.pass) return profMsg('profPassMsg','A senha atual não confere. Toque no olhinho 👁️ para ver o que digitou — ou saia e use “Esqueci minha senha”.');
+    hashText(currentUser.email+'|'+newP).then(function(nh){
+      currentUser.pass=nh; persistNow();
+      $('profPassOld').value=''; $('profPassNew').value=''; $('profPassNew2').value='';
+      profMsg('profPassMsg','Senha trocada ✅ Da próxima vez, entre com a senha nova.', true);
+      toast('Senha trocada ✅');
+    });
+  });
+});
+$('btnBackupExport').addEventListener('click', function(){
+  if(!currentUser) return;
+  persistNow();
+  var data={app:'editor-paginas-de-vendas', version:1, exportedAt:new Date().toISOString(), user:currentUser};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='backup-editor-paginas-de-vendas.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  toast('Backup baixado ⬇ Guarde o arquivo com você.');
+});
+$('btnBackupImport').addEventListener('click', function(){ $('fileBackupImport').click(); });
+$('fileBackupImport').addEventListener('change', function(ev){
+  var file=ev.target.files[0]; ev.target.value='';
+  if(!file || !currentUser) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(String(reader.result||''));
+      var u=data.user||data;
+      if(!u || !u.email || !Array.isArray(u.pages)) throw new Error('formato');
+      var cleanPages=u.pages.filter(function(p){ return !isRemovedPage(p); });
+      if(normEmail(u.email)===currentUser.email){
+        mine=cleanPages; uid=u.uid||uid;
+        currentId=u.currentId||null;
+        renderMine(); persistNow();
+        toast('Backup importado ✅ Suas páginas voltaram para esta conta.');
+        showTab('mine');
+      } else {
+        var existing=findUser(u.email);
+        var imported={name:u.name||'Minha conta', email:normEmail(u.email), pass:u.pass||'', question:u.question||'', answer:u.answer||'',
+                      pages:cleanPages, uid:u.uid||1, currentId:u.currentId||null, createdAt:u.createdAt||Date.now()};
+        if(existing){ var idx=store.users.indexOf(existing); store.users[idx]=imported; }
+        else store.users.push(imported);
+        saveStore();
+        toast('Backup importado ✅ Saia e entre com o e-mail '+imported.email+' para abrir essas páginas.');
+      }
+    }catch(e){ toast('Não consegui ler esse backup. Confira se é o arquivo .json baixado aqui do editor.'); }
+  };
+  reader.readAsText(file);
+});
+$('btnLogout2').addEventListener('click', function(){ $('btnLogout').click(); });
 
 /* início: se já entrou neste aparelho, volta direto para as páginas dela;
    senão, mostra a tela de login/cadastro */
