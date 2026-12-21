@@ -659,6 +659,7 @@ input,select,textarea{min-height:42px}
       </div>
       <div class="acts">
         <button class="btn" id="btnCopyHtml">⧉ Copiar HTML</button>
+        <button class="btn primary" id="btnSave">💾 Salvar</button>
         <button class="btn gold" id="btnExport">⬇ Exportar HTML</button>
       </div>
     </div>
@@ -23910,7 +23911,7 @@ function base(o){ return Object.assign({
   showTopbar:true, showBonus:true, showGuarantee:true,
   showPopup:true, showFloating:true,
   popupNames:'Mariana S.\nJuliana R.\nFernanda L.\nCamila T.\nPatrícia M.\nAline C.\nVanessa P.\nRenata G.',
-  online:false, lastExport:null, feats:[], mockRows:[], images:{}, texts:{}
+  online:false, lastExport:null, lastSaved:null, feats:[], mockRows:[], images:{}, texts:{}
 }, o); }
 
 var LIBRARY = [
@@ -25082,7 +25083,8 @@ function renderPreview(){
   scheduleSave();
   $('edTitle').textContent=p.name||'Página sem nome';
   $('edSub').textContent='R$ '+p.price+' · '+(p.online?'online':'não publicada')
-    +' · último exporte: '+fmtDate(p.lastExport);
+    +' · último exporte: '+fmtDate(p.lastExport)
+    +(p.lastSaved?' · 💾 salvo em '+fmtDate(p.lastSaved):'');
   var notice=$('edNotice');
   if(isFull(p)){
     notice.textContent='⭐ Página pronta do '+p.name+'. Clique em qualquer texto, botão ou mockup da prévia: o editor abre do lado, já no ponto certo — inclusive para enviar suas imagens.';
@@ -26472,6 +26474,19 @@ function exportPage(id){
   renderMine(); if(currentId===id) renderPreview();
   toast('HTML exportado ⬇ Suba o index.html na Vercel para publicar.');
 }
+$('btnSave').addEventListener('click', function(){
+  var p=current(); if(!p) return;
+  clearTimeout(saveTimer); saveTimer=null;
+  p.lastSaved=Date.now();
+  persistNow();
+  if(!storageOk) return;
+  $('edSub').textContent='R$ '+p.price+' · '+(p.online?'online':'não publicada')
+    +' · último exporte: '+fmtDate(p.lastExport)+' · 💾 salvo em '+fmtDate(p.lastSaved);
+  var b=$('btnSave'), old=b.innerHTML;
+  b.innerHTML='✓ Salvo!';
+  setTimeout(function(){ b.innerHTML=old; }, 1800);
+  toast('✅ Página salva! Suas edições ficam guardadas neste navegador.');
+});
 $('btnExport').addEventListener('click', function(){ if(currentId) exportPage(currentId); });
 $('btnCopyHtml').addEventListener('click', function(){
   var p=current(); if(!p) return;
